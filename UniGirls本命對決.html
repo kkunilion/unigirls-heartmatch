@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UniGirls 本命對決 🧡</title>
+<style>
+  :root{
+    --void:#150d08;
+    --panel:#231509;
+    --panel2:#2c1a0c;
+    --orange:#ff6a00;
+    --orange-deep:#c43e00;
+    --cream:#fff3e2;
+    --gold:#ffc94d;
+    --line:rgba(255,201,77,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -10%, rgba(255,106,0,0.25), transparent 60%),
+      radial-gradient(ellipse 100% 60% at 50% 110%, rgba(255,201,77,0.10), transparent 60%),
+      var(--void);
+    color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+  }
+  .stage{width:100%;max-width:640px;}
+
+  /* ---------- header ---------- */
+  .brand{
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .brand .kicker{
+    font-family:'Arial Black',Impact,sans-serif;
+    letter-spacing:0.35em;
+    font-size:12px;
+    color:var(--gold);
+    opacity:0.85;
+  }
+  .brand h1{
+    margin:6px 0 0;
+    font-size:clamp(28px,7vw,42px);
+    font-weight:900;
+    letter-spacing:0.02em;
+    background:linear-gradient(180deg,#fff6e6,var(--gold) 60%,var(--orange));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 2px 24px rgba(255,106,0,0.35);
+  }
+
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:32px 24px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+
+  /* ---------- intro screen ---------- */
+  #intro p{
+    line-height:1.9;
+    font-size:15px;
+    color:rgba(255,243,226,0.85);
+    text-align:center;
+    margin:0 0 6px;
+  }
+  #intro .rules{
+    margin:20px 0 26px;
+    display:grid;
+    gap:10px;
+  }
+  .rule{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:13.5px;
+    color:rgba(255,243,226,0.8);
+  }
+  .rule b{color:var(--gold); font-weight:900;}
+
+  .btn{
+    display:block;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:16px 20px;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    color:#2a1200;
+    background:linear-gradient(180deg,#ffd26b,var(--orange));
+    box-shadow:0 10px 24px rgba(255,106,0,0.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(2px) scale(0.99); box-shadow:0 6px 14px rgba(255,106,0,0.3);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--cream);
+    border:1.5px solid var(--line);
+    box-shadow:none;
+    font-weight:700;
+  }
+
+  /* ---------- match screen ---------- */
+  #match{display:none;}
+  .scorebar{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12px; letter-spacing:0.08em; color:rgba(255,243,226,0.6);
+    margin-bottom:18px;
+  }
+  .scorebar .tag{
+    background:rgba(255,106,0,0.15);
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:999px;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  .vs-wrap{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .vs-badge{
+    width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff3e2, var(--gold) 45%, var(--orange-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900; font-size:13px; color:#2a1200;
+    box-shadow:0 0 0 4px rgba(255,201,77,0.12), 0 8px 20px rgba(255,106,0,0.4);
+  }
+
+  .player{
+    text-align:center;
+    padding:20px 10px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .player .num{
+    display:inline-block;
+    font-family:'Arial Black',Impact,sans-serif;
+    font-size:11px;
+    color:var(--gold);
+    background:rgba(255,201,77,0.12);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:2px 10px;
+    margin-bottom:10px;
+  }
+  .player .name{
+    font-size:clamp(19px,5vw,24px);
+    font-weight:900;
+    color:var(--cream);
+    line-height:1.2;
+    margin-bottom:10px;
+    word-break:break-word;
+  }
+  .player .hearts{font-size:16px; letter-spacing:2px; min-height:22px;}
+  .player .hearts .count{
+    font-size:12px; color:var(--gold); font-weight:700; letter-spacing:0; margin-left:4px;
+  }
+  .player .miss-track{
+    margin-top:10px;
+    display:flex; justify-content:center; gap:5px;
+  }
+  .player .miss-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    border:1px solid var(--line);
+  }
+  .player .miss-dot.filled{
+    background:var(--orange-deep);
+    border-color:var(--orange);
+  }
+  .player .miss-label{
+    margin-top:6px;
+    font-size:10px;
+    letter-spacing:0.04em;
+    color:rgba(255,243,226,0.4);
+  }
+
+  .choices{display:grid; gap:10px;}
+  .choose-btn{
+    border:1.5px solid var(--line);
+    background:rgba(255,255,255,0.03);
+    color:var(--cream);
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .1s ease, border-color .15s ease, background .15s ease;
+  }
+  .choose-btn:active{transform:scale(0.98);}
+  .choose-btn.left, .choose-btn.right{
+    background:linear-gradient(180deg, rgba(255,106,0,0.18), rgba(255,106,0,0.06));
+    border-color:rgba(255,106,0,0.4);
+  }
+  .choose-btn.left:hover, .choose-btn.right:hover{border-color:var(--orange);}
+  .choose-btn.skip{
+    font-size:13px; font-weight:600; color:rgba(255,243,226,0.65);
+    padding:10px;
+  }
+
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:18px;
+  }
+  .link-btn{
+    background:none; border:none; color:rgba(255,243,226,0.55);
+    font-size:13px; cursor:pointer; padding:6px 4px;
+  }
+  .link-btn:hover{color:var(--gold);}
+  .autosave-note{font-size:11px; color:rgba(255,243,226,0.35);}
+
+  /* ---------- result screen ---------- */
+  #result{display:none; text-align:center;}
+  #result h2{
+    font-size:20px; margin:0 0 4px; color:var(--gold);
+  }
+  #result .sub{font-size:12px; color:rgba(255,243,226,0.55); margin-bottom:22px;}
+
+  .podium{display:grid; gap:12px; margin-bottom:22px;}
+  .podium-item{
+    display:flex; align-items:center; gap:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px 16px;
+    text-align:left;
+  }
+  .podium-item.rank1{border-color:var(--gold); background:linear-gradient(90deg, rgba(255,201,77,0.14), rgba(255,255,255,0.02));}
+  .medal{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900; font-size:16px; color:#2a1200;
+    flex-shrink:0;
+  }
+  .rank1 .medal{background:linear-gradient(180deg,#fff6d8,var(--gold));}
+  .rank2 .medal{background:linear-gradient(180deg,#f1f1f1,#c9c9c9);}
+  .rank3 .medal{background:linear-gradient(180deg,#f0c9a0,#cf8b52);}
+  .podium-name{font-size:18px; font-weight:900;}
+  .podium-num{font-size:11px; color:var(--gold); opacity:0.8;}
+
+  .hesitation-box{
+    background:rgba(255,255,255,0.03);
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:13px;
+    color:rgba(255,243,226,0.75);
+    margin-bottom:22px;
+    line-height:1.7;
+  }
+  .hesitation-box b{color:var(--gold);}
+
+  @media (max-width:420px){
+    .vs-wrap{grid-template-columns:1fr auto 1fr;}
+    .player{padding:14px 6px;}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="brand">
+    <div class="kicker">UNIGIRLS HEART MATCH</div>
+    <h1>本命對決 🧡</h1>
+  </div>
+
+  <div class="card" id="intro">
+    <p>不看外型，只憑名字，選出你心目中真正的 UniGirls 本命。</p>
+    <div class="rules">
+      <div class="rule"><b>0 🧡</b> 每位女孩從零顆愛心開始</div>
+      <div class="rule"><b>喜歡的</b> 那位獲得 1 顆愛心</div>
+      <div class="rule"><b>連續 3 次</b> 沒得到愛心就會被淘汰</div>
+      <div class="rule"><b>剩下 10 人</b> 之後，只要有人集滿 <b>15 顆愛心</b>，立刻結算！</div>
+    </div>
+    <button class="btn" onclick="startGame()">開始應援對決</button>
+  </div>
+
+  <div class="card" id="match">
+    <div class="scorebar">
+      <span>第 <span id="matchNo">1</span> 場</span>
+      <span class="tag">剩餘 <span id="aliveCount">0</span> 人</span>
+    </div>
+
+    <div class="vs-wrap">
+      <div class="player" id="playerLeft">
+        <div class="num" id="numLeft">#--</div>
+        <div class="name" id="nameLeft">——</div>
+        <div class="hearts" id="heartsLeft">🧡<span class="count">x0</span></div>
+        <div class="miss-track" id="missLeft"></div>
+        <div class="miss-label">連續落選淘汰倒數</div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="player" id="playerRight">
+        <div class="num" id="numRight">#--</div>
+        <div class="name" id="nameRight">——</div>
+        <div class="hearts" id="heartsRight">🧡<span class="count">x0</span></div>
+        <div class="miss-track" id="missRight"></div>
+        <div class="miss-label">連續落選淘汰倒數</div>
+      </div>
+    </div>
+
+    <div class="choices">
+      <button class="choose-btn left" onclick="choose('left')">🧡 左邊比較喜歡</button>
+      <button class="choose-btn right" onclick="choose('right')">右邊比較喜歡 🧡</button>
+      <button class="choose-btn skip" onclick="choose('tie')">🤍 真的選不出來・兩邊都不加分</button>
+    </div>
+
+    <div class="footer-row">
+      <button class="link-btn" onclick="undo()">↩ 上一場</button>
+      <span class="autosave-note">進度會自動保存</span>
+      <button class="link-btn" onclick="restart()">重新開始</button>
+    </div>
+  </div>
+
+  <div class="card" id="result">
+    <h2 id="resultTitle">你的 UniGirls 心動 TOP 3 🧡</h2>
+    <div class="sub" id="totalMatchesNote"></div>
+    <div class="podium" id="podium"></div>
+    <div class="hesitation-box" id="hesitationBox"></div>
+    <button class="btn" onclick="restart()">再玩一次</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- roster ---------------- */
+const ROSTER = [
+  {name:"曼萍", number:1},
+  {name:"培根", number:3},
+  {name:"若婷", number:5},
+  {name:"Maggie", number:7},
+  {name:"少少", number:8},
+  {name:"YUKI", number:9},
+  {name:"小妤", number:10},
+  {name:"斐棋", number:11},
+  {name:"魚兒", number:12},
+  {name:"冞冞", number:14},
+  {name:"姿琳", number:15},
+  {name:"一七", number:17},
+  {name:"安琪", number:19},
+  {name:"妮妮", number:22},
+  {name:"Nozomi", number:23},
+  {name:"安惠志", number:25},
+  {name:"羽娜", number:27},
+  {name:"文慧真", number:28},
+  {name:"Ella", number:29},
+  {name:"芮絲", number:30},
+  {name:"藤本彩花", number:31},
+  {name:"沐沐", number:39},
+  {name:"姸蓁", number:53},
+  {name:"子筑", number:57},
+  {name:"賴賴", number:99},
+  {name:"瑟七", number:47},
+  {name:"侯芳", number:59},
+  {name:"柔一", number:61},
+  {name:"千紘", number:71},
+  {name:"趙娟週", number:77},
+  {name:"包子", number:88},
+  {name:"JOY", number:91},
+];
+
+const SAVE_KEY = "unigirls_heartmatch_v2";
+const MISS_LIMIT = 3;      // 連續 3 次沒得到愛心 -> 淘汰
+const SETTLE_ALIVE = 10;   // 剩餘人數降到這個數字以下才能結算
+const WIN_HEARTS = 15;     // 且要有人集滿這麼多顆愛心 -> 結算
+
+let state = null;
+
+/* ---------------- helpers ---------------- */
+function freshGirls(){
+  return ROSTER.map((g,i)=>({id:i, name:g.name, number:g.number, hearts:0, misses:0}));
+}
+
+function freshState(){
+  return {
+    girls: freshGirls(),
+    alive: ROSTER.map((_,i)=>i),
+    eliminatedOrder: [],
+    matchCount: 0,
+    currentPair: null,
+    matchStartAt: null,
+    maxHesitation: {ms:0, names:null},
+    history: [],
+    finished: false,
+    winnerId: null,
+    top3: []
+  };
+}
+
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){ return null; }
+}
+function clearSave(){
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+}
+
+function girlById(id){ return state.girls.find(g=>g.id===id); }
+
+/* ---------------- game flow ---------------- */
+function startGame(){
+  const loaded = load();
+  if(loaded && !loaded.finished && loaded.alive && loaded.alive.length > 0){
+    state = loaded;
+  } else {
+    state = freshState();
+  }
+  document.getElementById('intro').style.display='none';
+  if(state.finished){
+    renderResult();
+  } else {
+    document.getElementById('match').style.display='block';
+    if(!state.currentPair) pickNextPair();
+    renderMatch();
+  }
+}
+
+function pickNextPair(){
+  const pool = state.alive.slice();
+  if(pool.length < 2){
+    finishGame();
+    return;
+  }
+  let a, b, tries=0;
+  do{
+    const shuffled = pool.slice().sort(()=>Math.random()-0.5);
+    a = shuffled[0]; b = shuffled[1];
+    tries++;
+  } while(state.currentPair &&
+          ((state.currentPair[0]===a && state.currentPair[1]===b) ||
+           (state.currentPair[0]===b && state.currentPair[1]===a)) && tries<6);
+  state.currentPair = [a,b];
+  state.matchStartAt = Date.now();
+}
+
+function renderMatch(){
+  if(!state.currentPair){ pickNextPair(); }
+  if(state.finished){ renderResult(); return; }
+
+  document.getElementById('match').style.display='block';
+  document.getElementById('result').style.display='none';
+
+  const [aId,bId] = state.currentPair;
+  const a = girlById(aId), b = girlById(bId);
+
+  document.getElementById('matchNo').textContent = state.matchCount + 1;
+  document.getElementById('aliveCount').textContent = state.alive.length;
+
+  document.getElementById('nameLeft').textContent = a.name;
+  document.getElementById('numLeft').textContent = a.number ? ('#'+a.number) : '#--';
+  document.getElementById('heartsLeft').innerHTML = `🧡<span class="count">x${a.hearts}</span>`;
+  document.getElementById('missLeft').innerHTML = missDotsHTML(a.misses);
+
+  document.getElementById('nameRight').textContent = b.name;
+  document.getElementById('numRight').textContent = b.number ? ('#'+b.number) : '#--';
+  document.getElementById('heartsRight').innerHTML = `🧡<span class="count">x${b.hearts}</span>`;
+  document.getElementById('missRight').innerHTML = missDotsHTML(b.misses);
+
+  if(!state.matchStartAt) state.matchStartAt = Date.now();
+  save();
+}
+
+function missDotsHTML(misses){
+  let out='';
+  for(let i=0;i<MISS_LIMIT;i++){
+    out += `<span class="miss-dot${i<misses?' filled':''}"></span>`;
+  }
+  return out;
+}
+
+function choose(side){
+  if(!state.currentPair) return;
+  const elapsed = Date.now() - (state.matchStartAt || Date.now());
+  const [aId,bId] = state.currentPair;
+  const a = girlById(aId), b = girlById(bId);
+
+  state.history.push(JSON.parse(JSON.stringify({
+    girls: state.girls,
+    alive: state.alive,
+    eliminatedOrder: state.eliminatedOrder,
+    matchCount: state.matchCount,
+    currentPair: state.currentPair,
+    maxHesitation: state.maxHesitation
+  })));
+  if(state.history.length > 50) state.history.shift();
+
+  if(elapsed > state.maxHesitation.ms){
+    state.maxHesitation = {ms: elapsed, names: [a.name, b.name]};
+  }
+
+  if(side==='left'){
+    a.hearts += 1; a.misses = 0;
+    b.misses += 1;
+  } else if(side==='right'){
+    b.hearts += 1; b.misses = 0;
+    a.misses += 1;
+  } else {
+    a.misses += 1;
+    b.misses += 1;
+  }
+
+  state.matchCount += 1;
+
+  [a,b].forEach(g=>{
+    if(g.misses >= MISS_LIMIT && state.alive.includes(g.id)){
+      state.alive = state.alive.filter(id=>id!==g.id);
+      state.eliminatedOrder.push(g.id);
+    }
+  });
+
+  state.currentPair = null;
+
+  const champion = state.alive.length <= SETTLE_ALIVE
+    ? state.girls.find(g=> state.alive.includes(g.id) && g.hearts >= WIN_HEARTS)
+    : null;
+  if(champion){
+    state.winnerId = champion.id;
+    finishGame();
+    return;
+  }
+  if(state.alive.length < 2){
+    finishGame();
+    return;
+  }
+
+  pickNextPair();
+  renderMatch();
+}
+
+function undo(){
+  if(!state.history.length) return;
+  const prev = state.history.pop();
+  state.girls = prev.girls;
+  state.alive = prev.alive;
+  state.eliminatedOrder = prev.eliminatedOrder;
+  state.matchCount = prev.matchCount;
+  state.currentPair = prev.currentPair;
+  state.maxHesitation = prev.maxHesitation;
+  state.finished = false;
+  state.winnerId = null;
+  state.matchStartAt = Date.now();
+  renderMatch();
+  save();
+}
+
+function finishGame(){
+  const ranked = state.girls.slice().sort((x,y)=> y.hearts - x.hearts || x.misses - y.misses);
+  state.top3 = ranked.slice(0,3).map(g=>g.id);
+  state.finished = true;
+  state.currentPair = null;
+  save();
+  renderResult();
+}
+
+function renderResult(){
+  document.getElementById('match').style.display='none';
+  document.getElementById('result').style.display='block';
+
+  const titleEl = document.getElementById('resultTitle');
+  if(state.winnerId !== null && state.winnerId !== undefined){
+    const w = girlById(state.winnerId);
+    titleEl.textContent = `${w.name} 集滿 ${WIN_HEARTS} 顆愛心！本命就是她 🧡`;
+  } else {
+    titleEl.textContent = '你的 UniGirls 心動 TOP 3 🧡';
+  }
+
+  document.getElementById('totalMatchesNote').textContent =
+    `總共經過 ${state.matchCount} 場心動對決`;
+
+  const podium = document.getElementById('podium');
+  const ranks = ['rank1','rank2','rank3'];
+  const medals = ['🥇','🥈','🥉'];
+  podium.innerHTML = state.top3.map((id,i)=>{
+    const g = girlById(id);
+    return `<div class="podium-item ${ranks[i]}">
+      <div class="medal">${medals[i]}</div>
+      <div>
+        <div class="podium-name">${g.name}</div>
+        <div class="podium-num">${g.number ? ('#'+g.number) : ''} ・ 🧡 x${g.hearts}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const hb = document.getElementById('hesitationBox');
+  if(state.maxHesitation.names){
+    const sec = (state.maxHesitation.ms/1000).toFixed(1);
+    hb.innerHTML = `全場最天人交戰的一組是<br><b>${state.maxHesitation.names[0]} vs ${state.maxHesitation.names[1]}</b><br>足足猶豫了 ${sec} 秒才做出選擇`;
+  } else {
+    hb.textContent = '這場對決你選得又快又果斷！';
+  }
+}
+
+function restart(){
+  clearSave();
+  state = freshState();
+  document.getElementById('result').style.display='none';
+  document.getElementById('match').style.display='none';
+  document.getElementById('intro').style.display='block';
+}
+
+/* ---------------- init ---------------- */
+(function init(){
+  const loaded = load();
+  if(loaded && loaded.alive && loaded.alive.length>0 && !loaded.finished){
+    state = loaded;
+    document.getElementById('intro').style.display='none';
+    document.getElementById('match').style.display='block';
+    if(!state.currentPair) pickNextPair();
+    renderMatch();
+  } else if(loaded && loaded.finished){
+    state = loaded;
+    document.getElementById('intro').style.display='none';
+    renderResult();
+  }
+})();
+</script>
+</body>
+</html>
